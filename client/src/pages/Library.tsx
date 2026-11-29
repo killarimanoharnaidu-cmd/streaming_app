@@ -117,9 +117,8 @@ export default function Library() {
         ref={folderRef}
         type="file"
         multiple
-        // @ts-expect-error non-standard but widely supported folder picker
+        
         webkitdirectory="true"
-        directory="true"
         style={{ display: 'none' }}
         onChange={(e) => void handleFiles(e.target.files)}
         aria-label="Add a folder of media"
@@ -375,4 +374,3 @@ export default function Library() {
 }
 
 export type { LocalFile };
-export { fmtTime, removeFromPlaylist, catalog };

@@ -16,7 +16,7 @@ export function MediaCard({
   progress?: { position: number; duration: number } | null;
   wide?: boolean;
   rank?: number;
-  subtitle?: string;
+  subtitle?: React.ReactNode;
   onPlay?: () => void;
 }) {
   const pct = progress && progress.duration > 0 ? Math.min(100, (progress.position / progress.duration) * 100) : 0;
@@ -59,7 +59,7 @@ export function MediaCard({
       <div>
         <div className="card-title">{item.title}</div>
         <div className="card-meta">
-          <span>{subtitle || `${item.year} · ${item.type === 'series' ? 'Series' : 'Movie'}`}</span>
+          <span>{subtitle ?? `${item.year} · ${item.type === 'series' ? 'Series' : 'Movie'}`}</span>
           {pct > 0 ? <span>· {Math.round(pct)}%</span> : <span>· {fmtDuration(item.duration)}</span>}
         </div>
       </div>

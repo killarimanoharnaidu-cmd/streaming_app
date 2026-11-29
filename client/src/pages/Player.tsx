@@ -929,12 +929,12 @@ export default function Player() {
 
         {error ? (
           <div className="player-error">
-            <Icon name="alert" size={30} />
+            <Icon name="info" size={30} />
             <h2>Cannot play this media</h2>
             <p>{error}</p>
             <div className="row-actions">
               <button type="button" className="btn btn-primary" onClick={() => navigate(-1)}>
-                <Icon name="back" size={15} /> Go back
+                <Icon name="chevronLeft" size={15} /> Go back
               </button>
               <button type="button" className="btn btn-ghost" onClick={() => window.location.reload()}>
                 <Icon name="rotate" size={15} /> Retry
@@ -997,7 +997,7 @@ export default function Player() {
           <div className="player-top">
             <div className="player-top-bar">
               <button type="button" className="icon-btn" aria-label="Back" onClick={() => navigate(-1)}>
-                <Icon name="back" size={20} />
+                <Icon name="chevronLeft" size={20} />
               </button>
               <div className="title-block">
                 <strong>{media?.title || item?.title || 'Player'}</strong>
@@ -1032,14 +1032,14 @@ export default function Player() {
                 <Icon name="forward" size={22} />
               </button>
               <button type="button" className="icon-btn" aria-label="Frame back" onClick={() => frameStep(-1)}>
-                <Icon name="frameBack" size={18} />
+                <Icon name="skipBack" size={18} />
               </button>
               <button type="button" className="icon-btn" aria-label="Frame forward" onClick={() => frameStep(1)}>
-                <Icon name="frameForward" size={18} />
+                <Icon name="skipForward" size={18} />
               </button>
               <div className="spacer" />
               <button type="button" className="icon-btn" aria-label="Mute" onClick={() => changeVolume(muted || volume === 0 ? 1 : 0)}>
-                <Icon name={muted || volume === 0 ? 'mute' : 'volume'} size={18} />
+                <Icon name={muted || volume === 0 ? 'volumeMute' : 'volume'} size={18} />
               </button>
               <input
                 className="volume-slider"
@@ -1400,7 +1400,7 @@ export default function Player() {
                         disabled={!playlistId}
                         onClick={() => {
                           if (!playlistId || !item) return;
-                          addToPlaylist(playlistId, item.id, activeEpisode?.id || null);
+                          addToPlaylist(playlistId, { itemId: item.id, episodeId: activeEpisode?.id || null });
                           toast('Added to playlist.', 'success');
                         }}
                       >

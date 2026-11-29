@@ -46,7 +46,7 @@ export function TopBar() {
         <div className="hstack">
           {kidsMode ? (
             <span className="chip chip-kids" title="Kids mode is on">
-              <Icon name="kid" size={14} /> Kids
+              <Icon name="kids" size={14} /> Kids
             </span>
           ) : null}
           <button
@@ -92,7 +92,7 @@ export function TopBar() {
             <Icon name="chevronRight" size={16} />
           </Link>
           <Link to="/library" className="sheet-row" onClick={() => setMenuOpen(false)}>
-            <Icon name="bookmark" size={18} /> Watchlist &amp; playlists
+            <Icon name="heart" size={18} /> Watchlist &amp; playlists
             <Icon name="chevronRight" size={16} />
           </Link>
           <Link to="/downloads" className="sheet-row" onClick={() => setMenuOpen(false)}>
