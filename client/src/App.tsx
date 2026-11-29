@@ -41,7 +41,7 @@ function Toasts() {
     <div className="toasts" role="status" aria-live="polite">
       {toasts.map((t) => (
         <div key={t.id} className={`toast ${t.kind}`}>
-          <Icon name={t.kind === 'error' ? 'alert' : t.kind === 'success' ? 'check' : 'info'} size={16} />
+          <Icon name={t.kind === 'success' ? 'check' : 'info'} size={16} />
           <span>{t.message}</span>
           <button type="button" aria-label="Dismiss" onClick={() => dismissToast(t.id)}>
             <Icon name="close" size={14} />

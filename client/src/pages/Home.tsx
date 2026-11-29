@@ -81,7 +81,7 @@ export default function Home() {
 
       {kidsMode ? (
         <div className="notice">
-          <Icon name="kid" size={16} />
+          <Icon name="kids" size={16} />
           Kids mode is on — only kid-safe titles are shown. Change it in Settings → Privacy &amp; security.
         </div>
       ) : null}
