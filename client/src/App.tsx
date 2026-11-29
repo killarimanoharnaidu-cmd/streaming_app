@@ -8,6 +8,7 @@ import Home from './pages/Home';
 import Browse from './pages/Browse';
 import TitleDetail from './pages/TitleDetail';
 import Library from './pages/Library';
+import Downloads from './pages/Downloads';
 import Upload from './pages/Upload';
 import SettingsPage from './pages/Settings';
 import Profile from './pages/Profile';
