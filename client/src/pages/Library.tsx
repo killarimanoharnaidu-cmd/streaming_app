@@ -202,7 +202,7 @@ export default function Library() {
                 return (
                   <div key={file.id} className="local-card">
                     <div className="local-poster">
-                      <Icon name={file.kind === 'audio' ? 'music' : file.kind === 'subtitle' ? 'subtitles' : file.kind === 'unsupported' ? 'alert' : 'film'} size={26} />
+                      <Icon name={file.kind === 'audio' ? 'music' : file.kind === 'subtitle' ? 'subtitles' : file.kind === 'unsupported' ? 'info' : 'film'} size={26} />
                       <span className="tag">{file.kind}</span>
                     </div>
                     <div className="row-main">
