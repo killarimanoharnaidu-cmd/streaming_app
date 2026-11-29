@@ -20,6 +20,7 @@ export function MediaCard({
   onPlay?: () => void;
 }) {
   const pct = progress && progress.duration > 0 ? Math.min(100, (progress.position / progress.duration) * 100) : 0;
+  const isNew = Date.now() - new Date(item.addedAt).getTime() < 1000 * 60 * 60 * 24 * 21;
   return (
     <Link
       to={`/title/${item.id}`}
@@ -30,8 +31,8 @@ export function MediaCard({
       <div className="card-poster">
         <img src={item.poster} alt={`${item.title} poster`} loading="lazy" width={wide ? 300 : 200} height={wide ? 169 : 300} />
         <div className="card-top-badges">
-          <span className="badge">{item.quality}</span>
-          {item.isNew ? <span className="badge accent">NEW</span> : null}
+          <span className="badge">{item.type === 'series' ? 'Series' : 'Movie'}</span>
+          {isNew ? <span className="badge accent">NEW</span> : null}
         </div>
         <div className="card-overlay">
           <button
