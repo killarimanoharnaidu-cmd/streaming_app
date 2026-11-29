@@ -87,7 +87,7 @@ export default function App() {
         </Route>
         <Route path="/watch/:id" element={<Player />} />
         <Route path="/watch-local/:id" element={<Player />} />
-      <Route path="/upload" element={<Upload />} />
+        <Route path="/upload" element={<Upload />} />
         <Route path="/watch-stream" element={<Player />} />
       </Routes>
       <Toasts />

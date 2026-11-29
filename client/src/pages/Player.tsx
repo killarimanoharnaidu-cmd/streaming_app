@@ -17,6 +17,7 @@ interface Media {
   kind: SourceKind;
   title: string;
   subtitle: string;
+  quality?: string;
   sameOrigin: boolean;
   audioOnly: boolean;
   itemId: string | null;
@@ -74,8 +75,25 @@ export default function Player() {
   const [episodeId, setEpisodeId] = useState<string | null>(params.get('ep') || null);
   const activeEpisode = episodes.find((e) => e.id === episodeId) || episodes[0] || null;
   const sourceList: MediaSource[] = activeEpisode?.sources || item?.sources || [];
-  const [sourceId, setSourceId] = useState<string>(params.get('source') || '');
-  const activeSource = sourceList.find((s) => s.id === sourceId) || sourceList[0] || null;
+  // Honour the preferred quality from Settings: pick the matching MP4 rendition,
+  // otherwise the closest one at or below the requested height.
+  const preferredSource = useMemo(() => {
+    const pref = String(settings.preferredQuality || 'auto');
+    if (pref === 'auto') return null;
+    const wanted = pref === '4K' ? 2160 : Number(pref.replace(/\D/g, '')) || 0;
+    if (!wanted) return null;
+    const candidates = sourceList
+      .filter((s) => s.kind !== 'hls' && s.kind !== 'dash')
+      .map((s) => ({ source: s, height: s.quality === '4K' ? 2160 : Number(String(s.quality).replace(/\D/g, '')) || 0 }))
+      .filter((c) => c.height > 0);
+    if (!candidates.length) return null;
+    const exact = candidates.find((c) => c.height === wanted);
+    if (exact) return exact.source;
+    const atOrBelow = candidates.filter((c) => c.height <= wanted).sort((a, b) => b.height - a.height)[0];
+    return (atOrBelow || candidates.sort((a, b) => b.height - a.height)[0]).source;
+  }, [sourceList, settings.preferredQuality]);
+  const [sourceId, setSourceId] = useState<string>(params.get('source') || preferredSource?.id || '');
+  const activeSource = sourceList.find((s) => s.id === sourceId) || preferredSource || sourceList[0] || null;
 
   const [media, setMedia] = useState<Media | null>(null);
   const [loading, setLoading] = useState(true);
@@ -148,6 +166,8 @@ export default function Player() {
           kind: file.kind === 'audio' ? 'audio' : 'mp4',
           title: file.name,
           subtitle: `Local file · ${file.folder}`,
+          quality:
+            file.width && file.height ? `${resolutionLabel(file.width, file.height)} · ${file.width}×${file.height}` : undefined,
           sameOrigin: true,
           audioOnly: file.kind === 'audio',
           itemId: null,
@@ -325,8 +345,13 @@ export default function Player() {
         void video.play().catch(() => undefined);
       });
     } else {
+      // Progressive MP4/WebM: assign the source directly and start playback once
+      // the browser can decode it. A rejected autoplay promise is not an error.
+      setError(null);
       video.src = media.url;
       video.load();
+      const attempt = video.play();
+      if (attempt && typeof attempt.catch === 'function') attempt.catch(() => undefined);
     }
 
     return () => {
