@@ -87,7 +87,7 @@ const movies = [
       'An original NovaPlay demo short: a lone pilot rides a decaying orbit through a fracturing nebula. Generated in-house to showcase adaptive bitrate playback, gesture controls and the audio equalizer.',
     sources: [
       { id: 'hls', label: 'Auto (adaptive HLS)', quality: 'auto', kind: 'hls', url: '/media/hls/master.m3u8' },
-      { id: '720', label: '720p', quality: '720p', kind: 'mp4', url: clip(1) },
+      ...mp4Ladder(1),
     ],
   },
   {

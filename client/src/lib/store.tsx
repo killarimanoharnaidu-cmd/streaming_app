@@ -10,6 +10,7 @@ import {
   putLocalFile,
   saveBlobToDevice,
   storageEstimate,
+  probeVideoFile,
 } from './local';
 import type {
   DownloadRecord,
@@ -443,6 +444,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           continue;
         }
         const folder = (file as File & { webkitRelativePath?: string }).webkitRelativePath?.split('/').slice(0, -1).join('/') || 'Local files';
+        let probe: { duration: number; width: number; height: number; poster?: string } | null = null;
+        if (kind === 'video') {
+          try {
+            probe = await probeVideoFile(file);
+          } catch {
+            probe = null;
+          }
+        }
         const record: LocalFile = {
           id: uid(),
           name: file.name,
@@ -453,6 +462,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           kind,
           isPrivate: false,
           blob: file,
+          duration: probe?.duration || undefined,
+          width: probe?.width || undefined,
+          height: probe?.height || undefined,
+          poster: probe?.poster,
         };
         await putLocalFile(record);
         added += 1;

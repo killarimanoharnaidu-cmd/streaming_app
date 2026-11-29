@@ -170,6 +170,9 @@ export default function Home() {
             <Icon name="folder" size={18} style={{ color: 'var(--accent)' }} />
             Local videos
           </h2>
+          <Link className="btn btn-primary btn-sm" to="/upload">
+            <Icon name="upload" size={15} /> Upload movies
+          </Link>
           <Link className="btn btn-ghost btn-sm" to="/library?tab=local">
             Manage library
           </Link>
@@ -179,8 +182,18 @@ export default function Home() {
             {localVideos.slice(0, 10).map((file) => (
               <Link key={file.id} to={`/watch-local/${file.id}`} className="card local-card">
                 <div className="card-poster local-poster">
-                  <Icon name={file.kind === 'audio' ? 'music' : 'film'} size={30} />
-                  <span className="badge">{file.name.split('.').pop()?.toUpperCase()}</span>
+                  {file.poster ? (
+                    <img className="local-thumb" src={file.poster} alt="" aria-hidden="true" />
+                  ) : (
+                    <Icon name={file.kind === 'audio' ? 'music' : 'film'} size={30} />
+                  )}
+                  <span className="badge">
+                    {file.width && file.height
+                      ? file.height >= 2160
+                        ? '4K'
+                        : `${file.height}p`
+                      : file.name.split('.').pop()?.toUpperCase()}
+                  </span>
                 </div>
                 <div>
                   <div className="card-title">{file.name}</div>

@@ -1182,3 +1182,125 @@
     aspect-ratio: 1.7;
   }
 }
+
+/* ---------- playback: no blue accents over the video ---------- */
+/* Progress line is neutral white so nothing blue glows while a video plays. */
+.seek-played {
+  background: linear-gradient(90deg, #ffffff 0%, rgba(255, 255, 255, 0.82) 100%) !important;
+}
+.seek-bar:hover .seek-played,
+.seek:hover .seek-played {
+  background: #ffffff !important;
+}
+/* The browser's default focus ring and tap highlight must never paint a
+   blue line/box over the video surface. */
+.player,
+.player * {
+  -webkit-tap-highlight-color: transparent;
+}
+.player video,
+.player video:focus,
+.player video:focus-visible,
+.player-stage,
+.player-stage:focus,
+.player-stage:focus-visible,
+.player-stage canvas {
+  outline: none !important;
+  box-shadow: none !important;
+}
+.player-spinner .spinner {
+  border-top-color: #ffffff !important;
+}
+
+/* ---------- upload page ---------- */
+.dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 34px 20px;
+  border: 1.5px dashed var(--border-strong, var(--border));
+  border-radius: var(--radius-lg);
+  background: var(--surface-2, rgba(255, 255, 255, 0.03));
+  text-align: center;
+  transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+}
+.dropzone.active {
+  border-color: #ffffff;
+  background: rgba(255, 255, 255, 0.07);
+  transform: scale(1.005);
+}
+.dropzone h3 {
+  margin: 0;
+  font-size: 1.02rem;
+}
+.dropzone p {
+  margin: 0;
+  max-width: 460px;
+}
+.upload-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+.upload-item {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface, rgba(255, 255, 255, 0.03));
+}
+.upload-thumb {
+  width: 108px;
+  aspect-ratio: 16 / 9;
+  flex: 0 0 auto;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0a0a0c;
+  display: grid;
+  place-items: center;
+  color: var(--text-dim, #8a8a96);
+}
+.upload-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.upload-meta {
+  min-width: 0;
+  flex: 1;
+}
+.upload-meta .name {
+  font-weight: 600;
+  font-size: 0.94rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.upload-meta .sub {
+  font-size: 0.78rem;
+  color: var(--text-dim, #8a8a96);
+  margin-top: 3px;
+}
+.upload-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.local-thumb {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (max-width: 560px) {
+  .upload-item {
+    flex-wrap: wrap;
+  }
+  .upload-thumb {
+    width: 84px;
+  }
+}

@@ -98,6 +98,9 @@ export default function Library() {
           <button type="button" className="btn btn-primary btn-sm" onClick={() => filesRef.current?.click()} disabled={busy}>
             <Icon name="upload" size={15} /> {busy ? 'Importing…' : 'Add files'}
           </button>
+          <Link className="btn btn-primary btn-sm" to="/upload">
+            <Icon name="upload" size={15} /> Upload movies
+          </Link>
           <button type="button" className="btn btn-ghost btn-sm" onClick={() => folderRef.current?.click()} disabled={busy}>
             <Icon name="folder" size={15} /> Add folder
           </button>
