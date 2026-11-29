@@ -8,7 +8,7 @@ import Home from './pages/Home';
 import Browse from './pages/Browse';
 import TitleDetail from './pages/TitleDetail';
 import Library from './pages/Library';
-import Downloads from './pages/Downloads';
+import Upload from './pages/Upload';
 import SettingsPage from './pages/Settings';
 import Profile from './pages/Profile';
 import Player from './pages/Player';
@@ -87,6 +87,7 @@ export default function App() {
         </Route>
         <Route path="/watch/:id" element={<Player />} />
         <Route path="/watch-local/:id" element={<Player />} />
+      <Route path="/upload" element={<Upload />} />
         <Route path="/watch-stream" element={<Player />} />
       </Routes>
       <Toasts />

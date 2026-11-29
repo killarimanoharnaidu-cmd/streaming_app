@@ -7,7 +7,7 @@ import { Spinner } from '../components/ui';
 import { activeCue, Cue, parseSubtitles } from '../lib/subtitles';
 import { ASPECT_MODES, EQ_PRESETS, QUALITIES, SPEEDS } from '../lib/settings';
 import type { MediaSource, SourceKind } from '../lib/types';
-import { getBlob, saveBlobToDevice } from '../lib/local';
+import { getBlob, resolutionLabel, saveBlobToDevice } from '../lib/local';
 import { clamp, fmtTime } from '../lib/util';
 
 type MenuTab = 'speed' | 'quality' | 'audio' | 'subs' | 'aspect' | 'tools' | 'info' | 'sleep' | 'eq';
@@ -859,7 +859,7 @@ export default function Player() {
             className="player-video"
             style={aspectStyle}
             playsInline
-            crossOrigin={media.sameOrigin ? 'anonymous' : undefined}
+            crossOrigin={media.sameOrigin && !media.url.startsWith('blob:') ? 'anonymous' : undefined}
             loop={settings.loopVideo === true}
             poster={item?.backdrop}
             onClick={() => (locked ? setControls((v) => !v) : togglePlay())}
@@ -1165,7 +1165,13 @@ export default function Player() {
                           {s.quality} <span className="tiny muted">{s.kind.toUpperCase()} · {s.label}</span>
                         </button>
                       ))}
-                      {!sourceList.length ? <p className="tiny muted">No alternative renditions for this media.</p> : null}
+                      {!sourceList.length ? (
+                        <p className="tiny muted">
+                          {media?.quality
+                            ? `Playing at the file's native resolution: ${media.quality}.`
+                            : 'This media plays at its original quality with no alternative renditions.'}
+                        </p>
+                      ) : null}
                     </div>
                   )}
                   <p className="tiny muted">Preferred quality in Settings: {String(settings.preferredQuality)}</p>
