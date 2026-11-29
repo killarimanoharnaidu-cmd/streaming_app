@@ -134,4 +134,10 @@ export interface LocalFile {
   kind: 'video' | 'audio' | 'subtitle' | 'unsupported';
   isPrivate: boolean;
   blob: Blob;
+  /** Detected at import time for video files. */
+  duration?: number;
+  width?: number;
+  height?: number;
+  /** JPEG data URL captured from the file, used as poster/thumbnail. */
+  poster?: string;
 }

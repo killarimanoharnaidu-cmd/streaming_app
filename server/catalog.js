@@ -7,6 +7,19 @@
 
 const clip = (n) => `/media/clips/clip-${String(n).padStart(2, '0')}.mp4`;
 
+const clipQ = (n, q) => `/media/clips/clip-${String(n).padStart(2, '0')}-${q}.mp4`;
+
+// MP4 quality ladder for the locally generated demo clips: 4K (2160p) for the
+// flagship titles, 1080p for every clip, then the original 720p master.
+const mp4Ladder = (n) => {
+  const list = [
+    { id: '1080', label: '1080p', quality: '1080p', kind: 'mp4', url: clipQ(n, '1080') },
+    { id: '720', label: '720p', quality: '720p', kind: 'mp4', url: clip(n) },
+  ];
+  if (n <= 3) list.unshift({ id: '4k', label: '4K (2160p)', quality: '4K', kind: 'mp4', url: clipQ(n, '4k') });
+  return list;
+};
+
 const LANGS = [
   { lang: 'en', label: 'English' },
   { lang: 'es', label: 'Español' },
@@ -93,7 +106,7 @@ const movies = [
     cast: ['Procedural cast C'],
     synopsis:
       'Colour fields collide in a generated animated short built for testing HDR-ish gradients, subtitle styling and playback speed changes.',
-    sources: [{ id: '720', label: '720p', quality: '720p', kind: 'mp4', url: clip(2) }],
+    sources: mp4Ladder(2),
   },
   {
     id: 'signal-lost',
@@ -111,7 +124,7 @@ const movies = [
     cast: ['Procedural cast D'],
     synopsis:
       'A transmission engineer chases a pattern that should not exist. Demo short used to exercise A-B repeat, frame stepping and screenshot capture.',
-    sources: [{ id: '720', label: '720p', quality: '720p', kind: 'mp4', url: clip(3) }],
+    sources: mp4Ladder(3),
   },
   {
     id: 'deep-field',
@@ -130,7 +143,7 @@ const movies = [
     cast: ['Narrated by NovaPlay'],
     synopsis:
       'A quiet generated documentary about scale, built to demonstrate multi-language demo subtitles and subtitle synchronisation controls.',
-    sources: [{ id: '720', label: '720p', quality: '720p', kind: 'mp4', url: clip(4) }],
+    sources: mp4Ladder(4),
   },
   {
     id: 'pulse-arcade',
@@ -147,7 +160,7 @@ const movies = [
     cast: ['Procedural cast E'],
     synopsis:
       'Neon grid chases and a driving synthetic score — the reference clip for bass boost and equalizer testing.',
-    sources: [{ id: '720', label: '720p', quality: '720p', kind: 'mp4', url: clip(5) }],
+    sources: mp4Ladder(5),
   },
   {
     id: 'lunar-tide',
@@ -165,7 +178,7 @@ const movies = [
     cast: ['Procedural cast F'],
     synopsis:
       'A cellular automaton ocean rises over a silent moon base. A calm demo clip for aspect-ratio and sleep-timer testing.',
-    sources: [{ id: '720', label: '720p', quality: '720p', kind: 'mp4', url: clip(6) }],
+    sources: mp4Ladder(6),
   },
   {
     id: 'big-buck-bunny',
@@ -269,21 +282,21 @@ const series = [
         title: 'S1 E1 · First Light',
         duration: 12,
         synopsis: 'The station wakes up.',
-        sources: [{ id: '720', label: '720p', quality: '720p', kind: 'mp4', url: clip(7) }],
+        sources: mp4Ladder(7),
       },
       {
         id: 's1e2',
         title: 'S1 E2 · Static Bloom',
         duration: 12,
         synopsis: 'A garden grows in the dark.',
-        sources: [{ id: '720', label: '720p', quality: '720p', kind: 'mp4', url: clip(8) }],
+        sources: mp4Ladder(8),
       },
       {
         id: 's1e3',
         title: 'S1 E3 · Long Night',
         duration: 12,
         synopsis: 'The station goes quiet.',
-        sources: [{ id: '720', label: '720p', quality: '720p', kind: 'mp4', url: clip(9) }],
+        sources: mp4Ladder(9),
       },
     ],
   },
