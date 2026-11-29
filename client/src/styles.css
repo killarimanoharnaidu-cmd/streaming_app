@@ -1219,18 +1219,20 @@ input[type='range']::-moz-range-thumb {
   border: 1px solid var(--border);
 }
 
-.detail-hero img {
+.detail-hero > .hero-bg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  pointer-events: none;
 }
 
 .detail-hero::after {
   content: '';
   position: absolute;
   inset: 0;
+  pointer-events: none;
   background: linear-gradient(to top, var(--bg) 2%, color-mix(in srgb, var(--bg) 72%, transparent) 42%, transparent 90%);
 }
 
