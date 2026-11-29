@@ -8,8 +8,7 @@ export function fmtTime(seconds: number | undefined | null): string {
   return `${m}:${String(s).padStart(2, '0')}`;
 }
 
-export function fmtRuntime(seconds: number | undefined | null): string {
-  const total = Number(seconds) || 0;
+export function fmtRuntime(seconds: number | undefined | null): string {  const total = Number(seconds) || 0;
   if (total <= 0) return '—';
   if (total < 3600) return `${Math.max(1, Math.round(total / 60))} min`;
   const h = Math.floor(total / 3600);
@@ -80,3 +79,6 @@ export function qualityLabel(quality: string): string {
   if (!quality) return 'Auto';
   return quality === 'auto' ? 'Auto' : quality;
 }
+
+/** Human-readable duration used by cards and detail pages (e.g. "1h 24m"). */
+export const fmtDuration = fmtRuntime;
